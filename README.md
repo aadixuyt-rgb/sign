@@ -1,32 +1,32 @@
 # Sign Swap Fix
 
-Client-side Fabric mod for Minecraft Java 1.21.4.
+Mod kliencki Fabric dla Minecraft Java 1.21.4.
 
-While editing a normal or hanging sign, the configured **Swap Item With Offhand** key (F by default) sends Minecraft's native `SWAP_ITEM_WITH_OFFHAND` player-action packet. The key is consumed by the sign screen instead of being inserted into the text.
+Podczas edycji zwykłej lub wiszącej tabliczki przypisany klawisz **Zamień przedmioty w rękach** (domyślnie F) wykonuje natywną akcję Minecrafta zamiany głównej i drugiej ręki. Znak przypisany do tego klawisza nie jest wpisywany w tekst tabliczki.
 
-## Features
-- Swaps the selected hotbar item with the offhand item.
-- Suppresses the configured swap key as sign text.
-- Uses the key binding configured in Minecraft controls.
-- Client-side only; no server-side mod is required.
+## Funkcje
+- Odbiera naciśnięcie z kolejki KeyBinding w głównej obsłudze klawiszy klienta.
+- Wykonuje natywną akcję `SWAP_ITEM_WITH_OFFHAND`.
+- Blokuje wpisanie klawisza zmiany ręki do tekstu.
+- Respektuje przypisanie klawisza w ustawieniach Minecrafta.
+- Działa po stronie klienta; serwer nie wymaga instalacji moda.
 
-## Requirements
+## Wymagania
 - Minecraft Java 1.21.4
-- Fabric Loader 0.16.9 or newer
+- Fabric Loader 0.16.9 lub nowszy
 - Java 21
 
-Fabric API is not required.
+Fabric API nie jest wymagana.
 
-## Build
-Run from the repository root:
+## Budowanie
 
 ```sh
 gradle build
 ```
 
-The mod JAR is created at `build/libs/signswapfix-1.0.4.jar`.
+Gotowy plik JAR pojawi się w `build/libs/signswapfix-1.0.5.jar`.
 
-On Windows, run `build.bat`. On Linux/macOS, run `./build.sh`.
+Na Windows można użyć `build.bat`, a na Linux/macOS `./build.sh`.
 
-## Install
-Copy `signswapfix-1.0.4.jar` into `.minecraft/mods` and launch Minecraft 1.21.4 with Fabric.
+## Instalacja
+Skopiuj `signswapfix-1.0.5.jar` do folderu `.minecraft/mods` i uruchom profil Fabric dla Minecrafta 1.21.4.
