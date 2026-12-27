@@ -31,5 +31,5 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: signswapfix-1.0.1
-          path: build/libs/signswapfix-1.0.1.jar
+          name: signswapfix-1.0.2
+          path: build/libs/signswapfix-1.0.2.jar
