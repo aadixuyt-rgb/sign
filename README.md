@@ -1,31 +1,32 @@
 # Sign Swap Fix
 
-Mod kliencki Fabric dla Minecraft Java 1.21.4. Wersja 1.0.3 poprawia parametry SlotActionType.SWAP: zamienia wybrany slot paska (36–44) z offhand (slot 40).nięcie slotu offhand i wybranego slotu paska szybkiego dostępu: zamiana ekwipunku jest wysyłana bezpośrednio przy naciśnięciu i nie powtarza się przy przytrzymaniu. Pozwala używać przypisanego klawisza „Zamień przedmioty w rękach” (domyślnie F) podczas edycji zwykłej lub wiszącej tabliczki.
+Client-side Fabric mod for Minecraft Java 1.21.4.
 
-## Funkcje
-- Wykonuje zamianę przedmiotu z głównej ręki z przedmiotem w drugiej ręce.
-- Nie wpisuje litery F (ani znaku przypisanego do zmienionego klawisza) do tekstu tabliczki.
-- Respektuje przypisanie klawisza w ustawieniach Minecrafta.
-- Działa po stronie klienta; serwer nie wymaga instalacji moda.
+While editing a normal or hanging sign, the configured **Swap Item With Offhand** key (F by default) sends Minecraft's native `SWAP_ITEM_WITH_OFFHAND` player-action packet. The key is consumed by the sign screen instead of being inserted into the text.
 
-## Wymagania
+## Features
+- Swaps the selected hotbar item with the offhand item.
+- Suppresses the configured swap key as sign text.
+- Uses the key binding configured in Minecraft controls.
+- Client-side only; no server-side mod is required.
+
+## Requirements
 - Minecraft Java 1.21.4
-- Fabric Loader 0.16.9 lub nowszy
+- Fabric Loader 0.16.9 or newer
 - Java 21
-- Gradle 8.11.1 (do budowania projektu)
 
-Fabric API nie jest wymagana.
+Fabric API is not required.
 
-## Budowanie
-W katalogu repozytorium uruchom:
+## Build
+Run from the repository root:
 
 ```sh
 gradle build
 ```
 
-Gotowy plik JAR pojawi się w `build/libs/signswapfix-1.0.3.jar`.
+The mod JAR is created at `build/libs/signswapfix-1.0.4.jar`.
 
-Na Windows można użyć `build.bat`, a na Linux/macOS `./build.sh`.
+On Windows, run `build.bat`. On Linux/macOS, run `./build.sh`.
 
-## Instalacja
-Skopiuj `signswapfix-1.0.3.jar` do folderu `.minecraft/mods` i uruchom profil Fabric dla Minecrafta 1.21.4.
+## Install
+Copy `signswapfix-1.0.4.jar` into `.minecraft/mods` and launch Minecraft 1.21.4 with Fabric.
