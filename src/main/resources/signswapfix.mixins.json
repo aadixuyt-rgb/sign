@@ -3,7 +3,6 @@
   "package": "pl.example.signswapfix.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "AbstractSignEditScreenMixin",
     "KeyboardMixin"
   ],
   "injectors": {
