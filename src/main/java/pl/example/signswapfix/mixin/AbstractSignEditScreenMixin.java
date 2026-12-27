@@ -3,9 +3,8 @@ package pl.example.signswapfix.mixin;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ingame.AbstractSignEditScreen;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
+import net.minecraft.screen.PlayerScreenHandler;
+import net.minecraft.screen.slot.SlotActionType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -30,25 +29,28 @@ public abstract class AbstractSignEditScreenMixin {
         MinecraftClient client = MinecraftClient.getInstance();
 
         if (client.options.swapHandsKey.matchesKey(keyCode, scanCode)) {
-            // The screen receives repeat events while a key is held. Send the swap
-            // only once per physical press, rather than relying on wasPressed(),
-            // which may already have been consumed by Minecraft's input loop.
             signswapfix$cancelNextTypedCharacter = true;
 
+            // Prevent OS key-repeat from performing multiple swaps while F is held.
             if (!signswapfix$swapKeyHeld) {
                 signswapfix$swapKeyHeld = true;
                 signswapfix$heldKeyCode = keyCode;
 
-                if (client.player != null && client.getNetworkHandler() != null) {
-                    client.getNetworkHandler().sendPacket(new PlayerActionC2SPacket(
-                            PlayerActionC2SPacket.Action.SWAP_ITEM_WITH_OFFHAND,
-                            BlockPos.ORIGIN,
-                            Direction.DOWN
-                    ));
+                if (client.player != null && client.interactionManager != null) {
+                    // A sign editor does not have its own container. Use the player's
+                    // inventory handler and SWAP the selected hotbar slot with offhand.
+                    // This is the same inventory operation used by container screens.
+                    client.interactionManager.clickSlot(
+                            client.player.playerScreenHandler.syncId,
+                            PlayerScreenHandler.OFFHAND_ID,
+                            client.player.getInventory().selectedSlot,
+                            SlotActionType.SWAP,
+                            client.player
+                    );
                 }
             }
 
-            // Do not let the sign editor insert the key as text.
+            // Consume the key so the sign editor does not insert the character.
             cir.setReturnValue(true);
         }
     }
@@ -66,8 +68,6 @@ public abstract class AbstractSignEditScreenMixin {
     private void signswapfix$resetKeyStateWhenReleased(CallbackInfo ci) {
         MinecraftClient client = MinecraftClient.getInstance();
 
-        // GLFW knows the actual physical key state, including releases while the
-        // sign screen is open. This also prevents key-repeat from swapping twice.
         if (signswapfix$swapKeyHeld
                 && signswapfix$heldKeyCode >= 0
                 && !InputUtil.isKeyPressed(client.getWindow().getHandle(), signswapfix$heldKeyCode)) {
@@ -75,8 +75,7 @@ public abstract class AbstractSignEditScreenMixin {
             signswapfix$heldKeyCode = -1;
         }
 
-        // Any character callback for the key press is delivered before the next
-        // screen tick. Clear a leftover flag for non-printable key bindings.
+        // A printable character callback is delivered before the next screen tick.
         signswapfix$cancelNextTypedCharacter = false;
     }
 }
