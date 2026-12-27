@@ -3,7 +3,8 @@
   "package": "pl.example.signswapfix.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "AbstractSignEditScreenMixin"
+    "AbstractSignEditScreenMixin",
+    "MinecraftClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1
