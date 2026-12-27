@@ -3,9 +3,8 @@ package pl.example.signswapfix.mixin;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ingame.AbstractSignEditScreen;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.screen.PlayerScreenHandler;
-import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
+import net.minecraft.util.math.Direction;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -30,30 +29,25 @@ public abstract class AbstractSignEditScreenMixin {
         MinecraftClient client = MinecraftClient.getInstance();
 
         if (client.options.swapHandsKey.matchesKey(keyCode, scanCode)) {
+            // The sign editor has no inventory slots to click. Send Minecraft's
+            // native swap-hands player-action packet directly to the server.
             signswapfix$cancelNextTypedCharacter = true;
 
-            // Prevent OS key-repeat from swapping several times while the key is held.
+            // keyPressed can receive repeat events while the key is held.
             if (!signswapfix$swapKeyHeld) {
                 signswapfix$swapKeyHeld = true;
                 signswapfix$heldKeyCode = keyCode;
 
-                if (client.player != null && client.interactionManager != null) {
-                    int selectedHotbarSlot = client.player.getInventory().selectedSlot;
-
-                    // SlotActionType.SWAP takes the inventory slot to swap with
-                    // in the BUTTON parameter (40 = offhand). The clicked slot
-                    // must be the selected hotbar slot in the player screen handler.
-                    client.interactionManager.clickSlot(
-                            client.player.playerScreenHandler.syncId,
-                            PlayerScreenHandler.HOTBAR_START + selectedHotbarSlot,
-                            PlayerInventory.OFF_HAND_SLOT,
-                            SlotActionType.SWAP,
-                            client.player
-                    );
+                if (client.player != null && client.getNetworkHandler() != null) {
+                    client.getNetworkHandler().sendPacket(new PlayerActionC2SPacket(
+                            PlayerActionC2SPacket.Action.SWAP_ITEM_WITH_OFFHAND,
+                            client.player.getBlockPos(),
+                            Direction.DOWN
+                    ));
                 }
             }
 
-            // Do not let the sign editor insert F (or the configured binding) as text.
+            // Consume the keypress so F is not inserted into the sign text.
             cir.setReturnValue(true);
         }
     }
@@ -78,7 +72,8 @@ public abstract class AbstractSignEditScreenMixin {
             signswapfix$heldKeyCode = -1;
         }
 
-        // A printable character callback is delivered before the next screen tick.
+        // If no character callback arrived since the previous tick, discard
+        // the pending suppression flag so it cannot eat the next unrelated key.
         signswapfix$cancelNextTypedCharacter = false;
     }
 }
