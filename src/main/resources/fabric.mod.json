@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "signswapfix",
+  "version": "${version}",
+  "name": "Sign Swap Fix",
+  "description": "Allows the offhand swap key to work while editing a sign or hanging sign.",
+  "environment": "client",
+  "mixins": [
+    "signswapfix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.4",
+    "java": ">=21"
+  }
+}
