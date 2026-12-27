@@ -3,6 +3,7 @@ package pl.example.signswapfix.mixin;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ingame.AbstractSignEditScreen;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.screen.PlayerScreenHandler;
 import net.minecraft.screen.slot.SlotActionType;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,26 +32,28 @@ public abstract class AbstractSignEditScreenMixin {
         if (client.options.swapHandsKey.matchesKey(keyCode, scanCode)) {
             signswapfix$cancelNextTypedCharacter = true;
 
-            // Prevent OS key-repeat from performing multiple swaps while F is held.
+            // Prevent OS key-repeat from swapping several times while the key is held.
             if (!signswapfix$swapKeyHeld) {
                 signswapfix$swapKeyHeld = true;
                 signswapfix$heldKeyCode = keyCode;
 
                 if (client.player != null && client.interactionManager != null) {
-                    // A sign editor does not have its own container. Use the player's
-                    // inventory handler and SWAP the selected hotbar slot with offhand.
-                    // This is the same inventory operation used by container screens.
+                    int selectedHotbarSlot = client.player.getInventory().selectedSlot;
+
+                    // SlotActionType.SWAP takes the inventory slot to swap with
+                    // in the BUTTON parameter (40 = offhand). The clicked slot
+                    // must be the selected hotbar slot in the player screen handler.
                     client.interactionManager.clickSlot(
                             client.player.playerScreenHandler.syncId,
-                            PlayerScreenHandler.OFFHAND_ID,
-                            client.player.getInventory().selectedSlot,
+                            PlayerScreenHandler.HOTBAR_START + selectedHotbarSlot,
+                            PlayerInventory.OFF_HAND_SLOT,
                             SlotActionType.SWAP,
                             client.player
                     );
                 }
             }
 
-            // Consume the key so the sign editor does not insert the character.
+            // Do not let the sign editor insert F (or the configured binding) as text.
             cir.setReturnValue(true);
         }
     }
