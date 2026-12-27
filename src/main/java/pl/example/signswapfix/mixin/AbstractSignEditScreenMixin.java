@@ -15,8 +15,8 @@ public abstract class AbstractSignEditScreenMixin {
         MinecraftClient client = MinecraftClient.getInstance();
 
         if (client.options.swapHandsKey.matchesKey(keyCode, scanCode)) {
-            // The swap is already sent by KeyboardMixin; consume the event so
-            // the bound key is never inserted into the sign's text.
+            // KeyboardMixin performs the hand swap. Consume this key event to keep
+            // it from activating any sign-screen controls.
             cir.setReturnValue(true);
         }
     }
