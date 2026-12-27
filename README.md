@@ -1,6 +1,6 @@
 # Sign Swap Fix
 
-Mod kliencki Fabric dla Minecraft Java 1.21.4. Poprawiona obsługa klawisza: zamiana ekwipunku jest wysyłana bezpośrednio przy naciśnięciu i nie powtarza się przy przytrzymaniu. Pozwala używać przypisanego klawisza „Zamień przedmioty w rękach” (domyślnie F) podczas edycji zwykłej lub wiszącej tabliczki.
+Mod kliencki Fabric dla Minecraft Java 1.21.4. Wersja 1.0.2 wykonuje zamianę przez kliknięcie slotu offhand i wybranego slotu paska szybkiego dostępu: zamiana ekwipunku jest wysyłana bezpośrednio przy naciśnięciu i nie powtarza się przy przytrzymaniu. Pozwala używać przypisanego klawisza „Zamień przedmioty w rękach” (domyślnie F) podczas edycji zwykłej lub wiszącej tabliczki.
 
 ## Funkcje
 - Wykonuje zamianę przedmiotu z głównej ręki z przedmiotem w drugiej ręce.
@@ -23,9 +23,9 @@ W katalogu repozytorium uruchom:
 gradle build
 ```
 
-Gotowy plik JAR pojawi się w `build/libs/signswapfix-1.0.1.jar`.
+Gotowy plik JAR pojawi się w `build/libs/signswapfix-1.0.2.jar`.
 
 Na Windows można użyć `build.bat`, a na Linux/macOS `./build.sh`.
 
 ## Instalacja
-Skopiuj `signswapfix-1.0.1.jar` do folderu `.minecraft/mods` i uruchom profil Fabric dla Minecrafta 1.21.4.
+Skopiuj `signswapfix-1.0.2.jar` do folderu `.minecraft/mods` i uruchom profil Fabric dla Minecrafta 1.21.4.
